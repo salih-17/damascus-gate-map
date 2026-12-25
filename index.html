@@ -171,6 +171,7 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
 .field .h{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
 .fromMap{display:none;margin-top:12px;padding:9px 11px;border-radius:12px;background:var(--in-bg);border:1px solid #b9dcd5;font-size:12.5px;line-height:1.7}
 .fromMap.on{display:block}
+.fromMap .btn.on{background:var(--base);color:#fff;border-color:var(--base)}
 .total{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .total .v{font-size:40px;font-weight:900;color:var(--base);line-height:1.1;direction:ltr}
 .total .u{font-size:15px;font-weight:700;color:var(--muted)}
@@ -776,7 +777,7 @@ function suggestType(lat,lon,c){
   if(/المصانع/.test(n)) return {t:"qab",why:"حي المصانع — منطقة القابون الصناعي (ص 9)"};
   if(/تشرين/.test(n)) return {t:"viol",why:"حي تشرين — ذكره البيان كمثال على المخالفات (ص 9)"};
   if(/الاستقلال|المأمونية/.test(n)) return {t:"bsh",why:"منطقة شرقي باب شرقي (ص 9)"};
-  if(/جوبر|القابون/.test(n)) return {t:"res",why:n.replace(/^حي /,"")+" — سكني منظّم، أو «مخالف» إن كان عقارك مخالفاً"};
+  if(/جوبر|القابون/.test(n)) return {t:"res",ask:true,why:n.replace(/^حي /,"")};
   return {t:"res",why:"اختر نوع عقارك الصحيح"};
 }
 const fmtD = d => d>=1000 ? (d/1000).toFixed(2)+" كم" : Math.round(d)+" م";
@@ -951,11 +952,12 @@ const TYPES={
   agri:{t:"زراعي",s:"ويشمل الجزء المشمول من حرستا",rt:"770 م² عن كل 1000 م²",pg:"ص 8، 10",ins:[["a","مساحة الأرض الزراعية",1000,"م² أرض","مساحة الأرض التي تملكها (أو حصتك منها)."]],cmp:"agri",fin:"سكني إكساء بجودة عالية"},
   qab:{t:"القابون الصناعي",s:"حسب الأسهم التنظيمية من المخطط السابق",rt:"77 م² عن كل 100 م²",pg:"ص 9",ins:[["a","المساحة المنظّمة (الأسهم التنظيمية)",100,"م²",""]],fin:"تجاري أو سكني حسب الرغبة"},
   bsh:{t:"شرقي باب شرقي",s:"حسب الأمتار الطابقية من التنظيم السابق",rt:"77 م² عن كل 100 م²",pg:"ص 9",ins:[["a","الأمتار الطابقية المنظّمة",100,"م²",""]]},
-  viol:{t:"عقار مخالف",s:"كحي تشرين ومخالفات جوبر والقابون",rt:"38 م² عن كل 100 م² لكل طابق",pg:"ص 9 إلى 10",ins:[["a","مساحة الطابق المخالف",100,"م²",""],["f","عدد الطوابق",2,"طابق","تُحسب المخالفة على عدد الطوابق مهما تعددت (ص 10)."],["l","مساحة الأرض الزراعية المشاد عليها المخالفة",0,"م² أرض","اختياري: للمقارنة مع نسبة الأرض الزراعية، ويُعوَّض بالأعلى."]],dual:"المخالفة"},
+  viol:{t:"عقار مخالف",s:"كحي تشرين ومخالفات جوبر والقابون",rt:"38 م² عن كل 100 م² لكل طابق",pg:"ص 9 إلى 10",ins:[["a","مساحة شقتك / طابقك المخالف",100,"م²","مساحة الطابق الواحد الذي تملكه."],["f","عدد الطوابق التي تملكها",1,"طابق","إذا تملك شقة واحدة اكتب 1. إذا تملك البناء كله اكتب عدد طوابقه — تُحسب المخالفة على الطوابق مهما تعددت (ص 10)."],["l","حصتك من الأرض الزراعية المشاد عليها البناء",0,"م² أرض","إذا كانت الأرض مشتركة اكتب حصتك أنت فقط، لا مساحة الأرض كلها."]],dual:"المخالفة"},
   arsa:{t:"عرصة معدّة للبناء",s:"ضمن التنظيم ولم تُنفّذ وفق الوجائب",rt:"38 م² عن كل 100 م²",pg:"ص 10",ins:[["a","المساحة المعمول بها وفق نظام ضابطة البناء",300,"م²","المساحة الطابقية المسموحة لعقارك حسب ضابطة البناء."],["l","مساحة العرصة (الأرض)",100,"م² أرض","للمقارنة مع احتسابها أرضاً زراعية، ويُعوَّض بالأعلى."]],dual:"العرصة"}
 };
 const CS={type:"res",vals:{},ctx:null,fin:57};
 Object.keys(TYPES).forEach(k=>{CS.vals[k]={};TYPES[k].ins.forEach(i=>CS.vals[k][i[0]]=i[2]);});
+CS.vals.viol.own=false;
 const parts=(R,a)=>R.map(r=>({v:r[0]*a,l:r[1],c:r[2]}));
 const sum=ps=>ps.reduce((s,p)=>s+p.v,0);
 function renderTypes(){
@@ -964,8 +966,12 @@ function renderTypes(){
 }
 function renderFields(){
   const T=TYPES[CS.type];
-  $('fields').innerHTML=T.ins.map(i=>`<div class="field"><label for="f_${i[0]}">${i[1]}</label><div class="in"><input id="f_${i[0]}" data-k="${i[0]}" type="number" min="0" step="any" inputmode="decimal" value="${CS.vals[CS.type][i[0]]}"><span class="u">${i[3]}</span></div>${i[4]?`<div class="h">${i[4]}</div>`:""}</div>`).join('');
-  $('fields').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{CS.vals[CS.type][inp.dataset.k]=Math.max(0,+inp.value||0);compute();});
+  const V=CS.vals[CS.type], isV=CS.type==="viol";
+  const fld=i=>`<div class="field"><label for="f_${i[0]}">${i[1]}</label><div class="in"><input id="f_${i[0]}" data-k="${i[0]}" type="number" min="0" step="any" inputmode="decimal" value="${V[i[0]]}"><span class="u">${i[3]}</span></div>${i[4]?`<div class="h">${i[4]}</div>`:""}</div>`;
+  const own=`<div class="field"><label>هل تملك الأرض المشاد عليها البناء (بالطابو أو بحصص سهمية)؟</label><div class="seg" id="ownSeg" style="display:inline-flex"><button type="button" data-o="0" class="${V.own?'':'on'}">لا — أملك البناء فقط</button><button type="button" data-o="1" class="${V.own?'on':''}">نعم — أملك الأرض أو حصة منها</button></div><div class="h">مقارنة «الأرض الزراعية» تنطبق فقط على من يملك الأرض أو حصة منها (ص 10).</div></div>`;
+  $('fields').innerHTML=T.ins.map(i=>isV&&i[0]==="l"?own+(V.own?fld(i):""):fld(i)).join('');
+  $('fields').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{V[inp.dataset.k]=Math.max(0,+inp.value||0);compute();});
+  $('fields').querySelectorAll('#ownSeg button').forEach(b=>b.onclick=()=>{V.own=b.dataset.o==="1"; if(V.own&&!V.l) V.l=V.a; renderFields(); compute();});
 }
 function partsHTML(ps,total){
   const tot=total||1;
@@ -984,7 +990,7 @@ function stepsHTML(st){
 function compute(){
   const T=TYPES[CS.type], V=CS.vals[CS.type];
   let main, alt=null, mainName="", altName="", note="";
-  if(CS.type==="viol"){ const A=(V.a||0)*(V.f||0); main=parts(R38,A); alt=parts(R77,V.l||0); mainName=`كمخالفة: ${fmt(V.a,0)} م² × ${fmt(V.f,0)} طابق`; altName=`كأرض زراعية: ${fmt(V.l,0)} م²`; }
+  if(CS.type==="viol"){ const A=(V.a||0)*(V.f||0); main=parts(R38,A); if(V.own) alt=parts(R77,V.l||0); mainName=`كمخالفة: ${fmt(V.a)} م² × ${fmt(V.f,0)} طابق`; altName=`كمالك أرض زراعية: ${fmt(V.l)} م²`; }
   else if(CS.type==="arsa"){ main=parts(RARSA,V.a||0); alt=parts(R77,V.l||0); mainName=`كعرصة: ${fmt(V.a,0)} م² وفق الضابطة`; altName=`كأرض زراعية: ${fmt(V.l,0)} م²`; }
   else { main=parts(R77,V.a||0); if(T.fin) main[0].l=T.fin; }
   const mT=sum(main), aT=alt?sum(alt):0;
@@ -992,12 +998,18 @@ function compute(){
   const chosen=useAlt?alt:main, cT=useAlt?aT:mT;
   CS.fin=chosen[0].v;
   $('resBody').innerHTML=`<div class="total"><span class="pre">${T.t} · ما لا يقل عن</span><span class="v">${fmt(cT)}</span><span class="u">م²</span></div>${partsHTML(chosen,cT)}
-   <div class="note" style="margin-top:10px">${alt?`حُسبت حصتك على أساس <b>${useAlt?"الأرض الزراعية":T.dual}</b> لأنها الأعلى بين النسبتين.`:""} النسب حسب البيان <span class="src">${T.pg}</span> — دون أي مبلغ يدفعه المالك للإعمار أو البنى التحتية <span class="src">ص 14</span>.</div>`;
+   ${CS.type==="viol"?`<div class="warn400" style="margin-top:10px">المخالف: <b>38 م² عن كل 100 م² من كل طابق</b> (28 سكني + 7.5 مصف + 2.5 خدمات فنية) <span class="src">ص 9</span>.${useAlt?`<br>حصتك هنا محسوبة <b>كمالك أرض زراعية (77%)</b> لأنها أعلى من حسبة المخالفة (${fmt(mT)} م²)، والبيان يعوّض بالأعلى بين النسبتين <span class="src">ص 10</span>.`:""}</div>`:""}
+   <div class="note" style="margin-top:10px">${alt&&CS.type!=="viol"?`حُسبت حصتك على أساس <b>${useAlt?"الأرض الزراعية":T.dual}</b> لأنها الأعلى بين النسبتين.`:""} النسب حسب البيان <span class="src">${T.pg}</span> — دون أي مبلغ يدفعه المالك للإعمار أو البنى التحتية <span class="src">ص 14</span>.</div>`;
   // comparison
   const box=$('cmpBody'); const mx=Math.max(mT,aT,1);
-  if(alt){
+  if(CS.type==="viol"&&!alt){
+    $('cmpTitle').textContent="حسبة المخالفة";
+    box.innerHTML=barRow(mainName,"38 م² عن كل 100 م² من كل طابق",main.map(p=>({v:p.v,c:`var(${p.c})`})),mT,false)+
+      stepsHTML([["مساحة الطابق × عدد الطوابق",(V.a||0)*(V.f||0)],["× 38% = حصتك الدنيا",mT]])+
+      `<div class="note" style="margin-top:8px">لأنك لا تملك الأرض، لا تنطبق عليك مقارنة الأرض الزراعية. إذا كنت تملك الأرض أو حصة منها اختر «نعم» في الأسئلة لتُقارن الحسبتين. <span class="src">ص 9 إلى 10</span></div>`;
+  } else if(alt){
     $('cmpTitle').textContent="مقارنة: يُعوَّض بالأعلى بين النسبتين";
-    box.innerHTML=barRow(mainName,`${T.dual==="المخالفة"?"38":"38"} م² لكل 100 م²`,main.map(p=>({v:p.v,c:`var(${p.c})`})),mx,!useAlt&&mT>0)+barRow(altName,"77 م² لكل 100 م² (نسب الزراعي)",alt.map(p=>({v:p.v,c:`var(${p.c})`})),mx,useAlt)+
+    box.innerHTML=barRow(mainName,CS.type==="viol"?"38 م² عن كل 100 م² من كل طابق":"38 م² عن كل 100 م²",main.map(p=>({v:p.v,c:`var(${p.c})`})),mx,!useAlt&&mT>0)+barRow(altName,"77 م² عن كل 100 م² من الأرض (نسب الزراعي)",alt.map(p=>({v:p.v,c:`var(${p.c})`})),mx,useAlt)+
       `<div class="note" style="margin-top:8px">${CS.type==="viol"?"يحصل صاحب المخالفة على 38 م² عن كل 100 م² لكل طابق مخالف، وتُقارن مع نسبة مساحة العقار الزراعي المشاد عليه المخالفة، ويُعوَّض بالأعلى":"تُحسب المساحة المعمول بها وفق ضابطة البناء ويُعوَّض عن كل 100 م² بما لا يقل عن 38 م²، وتُقارن بما يحصل عليه لو احتُسبت أرضاً زراعية، ويُعوَّض بالأعلى"}. <span class="src">${T.pg}</span></div>`;
   } else if(T.cmp==="floor"){
     const a=V.a||0;
@@ -1023,7 +1035,10 @@ function calcFromPt(id){
   const p=PTS.find(x=>x.id===id); if(!p||!p.sug) return;
   CS.type=p.sug.t; CS.ctx=p;
   $('fromMap').classList.add('on');
-  $('fromMap').innerHTML=`📍 من الخريطة: <b>${esc(p.name)}</b> — ${esc(p.sug.why)}.<br>اقترحنا لك «${TYPES[p.sug.t].t}»، تأكد أنه نوع عقارك الصحيح أو غيّره.`;
+  $('fromMap').innerHTML=p.sug.ask
+    ? `📍 من الخريطة: <b>${esc(p.name)}</b> — ${esc(p.sug.why)}.<br><b>هل عقارك مرخّص (منظّم) أم مخالف؟</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn ghost" data-pick="res">مرخّص — سكني منظّم</button><button type="button" class="btn ghost" data-pick="com">مرخّص — تجاري</button><button type="button" class="btn ghost" data-pick="viol">مخالف</button></div>`
+    : `📍 من الخريطة: <b>${esc(p.name)}</b> — ${esc(p.sug.why)}.<br>اقترحنا لك «${TYPES[p.sug.t].t}»، تأكد أنه نوع عقارك الصحيح أو غيّره.`;
+  $('fromMap').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{CS.type=b.dataset.pick;$('fromMap').querySelectorAll('[data-pick]').forEach(x=>x.classList.toggle('on',x===b));renderTypes();renderFields();compute();});
   renderTypes(); renderFields(); compute(); go('calc');
 }
 window.calcFromPt=calcFromPt;
