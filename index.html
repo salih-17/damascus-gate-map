@@ -41,6 +41,7 @@ header .mark{flex:none;width:46px;height:46px;border-radius:50%;display:grid;pla
 header .mark svg{width:24px;height:24px;color:var(--gold-1)}
 header .kicker{color:var(--gold-1);font-weight:700;font-size:11.5px;letter-spacing:.3px}
 header h1{margin:2px 0 0;font-size:20px;font-weight:800;line-height:1.35;color:#fff}
+header h1 .goal{display:block;margin-top:3px;font-size:15.5px;font-weight:400;color:var(--gold-1);letter-spacing:.2px}
 header p{margin:12px 0 0;font-size:12.5px;color:#cfe3de;line-height:1.7}
 .scroll{overflow:auto;padding:16px 16px 10px;flex:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
@@ -116,7 +117,7 @@ footer{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:center;jus
   #panel{width:100%;height:50%;box-shadow:0 -12px 32px -20px rgba(0,38,35,.45)}
   #map{height:50%}
   header{padding:12px 14px}
-  header h1{font-size:16.5px} header p{display:none} header .mark{width:38px;height:38px}
+  header h1{font-size:16.5px} header h1 .goal{font-size:13px} header p{display:none} header .mark{width:38px;height:38px}
 }
 </style>
 </head>
@@ -128,7 +129,7 @@ footer{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:center;jus
         <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg></div>
         <div>
           <div class="kicker">جوبر · القابون · شرقي باب شرقي · شريط من حرستا</div>
-          <h1>مشروع بوابة دمشق — هل المنطقة ضمن التنظيم؟</h1>
+          <h1>مشروع بوابة دمشق<span class="goal">هل المنطقة ضمن التنظيم؟</span></h1>
         </div>
       </div>
       <p>ابحث عن أي مكان أو الصق إحداثيات أو رابط خرائط Google، أو اضغط على الخريطة مباشرة لمعرفة إن كان الموقع داخل حدود المشروع.</p>
