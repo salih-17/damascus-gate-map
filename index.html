@@ -43,14 +43,14 @@ body{display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer}
 
 /* ---------- top bar ---------- */
-.topbar{position:relative;z-index:1300;background:linear-gradient(180deg,var(--base),var(--night));color:#fff;flex:none}
-.topbar:after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--gold-grad)}
-.tb-row{display:flex;align-items:center;gap:14px;padding:6px 14px 8px;min-height:46px}
+.topbar{position:relative;z-index:1300;background:transparent;color:var(--night);flex:none}
+.topbar:after{content:"";position:absolute;inset-inline:16px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(183,166,120,.55),transparent)}
+.tb-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 16px;min-height:50px}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
 .brand .mark{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--base),var(--night));box-shadow:0 0 0 2.5px rgba(201,185,140,.55),0 6px 14px -6px #000}
 .brand .mark svg{width:16px;height:16px;color:var(--gold-1)}
 .brand .kicker{display:none}
-.brand h1{margin:0;font-size:14.5px;font-weight:800;line-height:1.2;color:#fff}
+.brand h1{margin:0;font-size:17px;font-weight:800;line-height:1.2;color:var(--night)}
 .brand h1 .goal{display:block;margin-top:1px;font-size:11px;font-weight:400;color:var(--gold-1);letter-spacing:.2px}
 .disclaimer{position:relative;flex:0 1 auto;min-width:0;display:inline-flex;gap:6px;align-items:center;margin:0 auto;padding:4px 11px;border-radius:999px;background:rgba(201,185,140,.12);border:1px solid rgba(201,185,140,.38);font-size:11.5px;line-height:1.4;color:#d6e6e1;white-space:nowrap;cursor:help;outline:none}
 .disclaimer:hover,.disclaimer:focus-visible{border-color:var(--gold-1)}
@@ -61,12 +61,12 @@ button{font:inherit;cursor:pointer}
 .disclaimer:hover .disc-pop,.disclaimer:focus .disc-pop,.disclaimer.open .disc-pop{display:block}
 .disclaimer svg{flex:none;width:14px;height:14px;color:var(--gold-1)}
 .disclaimer b{color:var(--gold-1);font-weight:700}
-.author{display:flex;align-items:center;gap:7px;flex:none;padding:2px 2px 2px 10px;border:1px solid rgba(201,185,140,.35);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;text-align:right;transition:background .15s,border-color .15s}
-.author:hover{background:rgba(201,185,140,.14);border-color:var(--gold-1)}
-.author img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--night),0 0 0 3.5px var(--gold-1);background:var(--base)}
+.author{display:flex;align-items:center;gap:9px;flex:none;padding:3px 3px 3px 12px;border:1px solid rgba(183,166,120,.55);border-radius:999px;background:var(--card);color:var(--night);box-shadow:0 4px 14px -8px rgba(0,38,35,.45);text-align:right;transition:background .15s,border-color .15s}
+.author:hover{background:#fff;border-color:var(--gold-2)}
+.author img{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--gold-2);background:var(--base)}
 .author .who{display:flex;flex-direction:column;line-height:1.2}
-.author .by{font-size:9.5px;color:#a9c7c0}
-.author b{font-size:12px;font-weight:700}
+.author .by{font-size:10px;color:var(--muted)}
+.author b{font-size:13px;font-weight:800}
 .author .role{font-size:10.5px;font-weight:600;color:var(--night);background:var(--gold-grad);border-radius:999px;padding:3px 9px;white-space:nowrap}
 /* floating view switcher */
 .tabs.float{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1200;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,38,35,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(201,185,140,.5);box-shadow:0 12px 30px -12px rgba(0,0,0,.7);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
@@ -140,6 +140,9 @@ input[type=range]{width:120px;accent-color:var(--gold-3)}
 .leaflet-tooltip.lbl:before{display:none}
 .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:var(--shadow)}
 .leaflet-popup-content{font-family:"QomraArabic","Tajawal",sans-serif;direction:rtl;text-align:right;font-size:13px;line-height:1.6}
+.pdisc{flex-basis:100%;display:flex;gap:6px;align-items:flex-start;justify-content:center;text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.pdisc svg{flex:none;width:13px;height:13px;margin-top:4px;color:var(--gold-3,#9a8655)}
+.pdisc b{color:var(--maroon)}
 footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(247,245,242,.92)}
 .credit{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(183,166,120,.45);background:var(--card);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:border-color .15s,background .15s}
 .credit:hover{border-color:var(--gold-2);background:rgba(183,166,120,.12)}
@@ -317,8 +320,8 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
 }
 @media (max-width:760px){
   .tb-row{padding:5px 10px 7px;gap:8px}
-  .brand .mark{display:none} .brand h1{font-size:13.5px} .brand h1 .goal{font-size:10.5px}
-  .author{padding:2px} .author .who,.author .role{display:none}
+  .brand .mark{width:28px;height:28px} .brand .mark svg{width:15px;height:15px} .brand h1{font-size:15px}
+  .author{padding:2px 2px 2px 9px;gap:6px} .author .role{display:none} .author img{width:30px;height:30px} .author b{font-size:12px}
   .disclaimer{font-size:10.5px;padding:3px 8px} .disclaimer .s-long{display:none} .disclaimer .s-short{display:inline} .disclaimer svg{width:12px;height:12px}
   .disc-pop{left:auto;right:-60px;transform:none}
   .tabs.float{top:10px;padding:3px}
@@ -349,10 +352,9 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
       <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg></div>
       <div>
         <div class="kicker">جوبر · القابون · شرقي باب شرقي · شريط من حرستا</div>
-        <h1>مشروع بوابة دمشق<span class="goal">هل المنطقة ضمن التنظيم؟</span></h1>
+        <h1>مشروع بوابة دمشق</h1>
       </div>
     </div>
-    <div class="disclaimer" role="note" tabindex="0" id="disc" aria-label="تنبيه: رسم شخصي وليس صادراً عن محافظة دمشق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="s-long"><b>رسم شخصي</b> — ليس صادراً عن محافظة دمشق</span><span class="s-short"><b>رسم شخصي</b> · غير رسمي</span><span class="more" aria-hidden="true">ⓘ</span><div class="disc-pop"><b>رسم شخصي — ليس صادراً عن محافظة دمشق.</b> رُسمت الحدود يدوياً بناءً على صورة الإعلان المنتشرة للمشروع، ولتأكيد أي منطقة فيها خلاف يجب مراجعة المحافظة.</div></div>
     <button type="button" class="author" id="authorBtn" aria-haspopup="dialog" title="اضغط لعرض بطاقة التواصل">
       <img src="https://syriabi.com/developer.webp" alt="" width="32" height="32" onerror="this.style.visibility='hidden'">
       <span class="who"><span class="by">تصميم وتطوير</span><b>عبد الرحمن صالح</b></span>
@@ -444,7 +446,7 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
         <div class="note">⚠️ الحدود مرسومة يدوياً بمطابقة صورة الإعلان على صور الأقمار الصناعية، ثم قُصّت الحدود على الشوارع الفعلية (OSM): المتحلق الجنوبي وأوتوستراد M5 شرقاً، وشارع فارس الخوري وشارع المثنى بن الحارث وطريق مشفى دمشق غرباً، وطريق الطويلة شمال القابون. أما الحد الشمالي لشريط حرستا فيتبع حافة البساتين كما في الصورة. يذكر البيان أن الشريط بعرض «حوالي 400 م» غرب الأوتوستراد، بينما يظهر في صورة الإعلان أعرض من ذلك (≈ 600 إلى 750 م)، لذلك رسمنا خط الـ 400 م للمقارنة. الدقة المتوقعة ± 50 إلى 100 م تقريباً، وأي موقع قريب من الحدود يُعلَّم «على الحدود». هذه الخريطة ليست وثيقة رسمية.</div>
       </div>
     </div>
-    <footer class="pfoot">
+    <footer class="pfoot"><span class="pdisc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>رسم شخصي — ليس صادراً عن محافظة دمشق.</b> رُسمت الحدود يدوياً بناءً على صورة الإعلان المنتشرة للمشروع، ولتأكيد أي منطقة فيها خلاف يجب مراجعة المحافظة.</span></span>
       <span>خريطة تفاعلية · مشروع بوابة دمشق</span>
       <button type="button" class="credit" aria-haspopup="dialog" title="اضغط لعرض بطاقة التواصل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></svg><span>تطوير: <b>عبد الرحمن صالح</b></span></button>
     </footer>
@@ -486,7 +488,7 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
     </div>
   </div>
 </div>
-<footer class="pfoot"><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص وحساب شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
+<footer class="pfoot"><span class="pdisc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>رسم شخصي — ليس صادراً عن محافظة دمشق.</b> رُسمت الحدود يدوياً بناءً على صورة الإعلان المنتشرة للمشروع، ولتأكيد أي منطقة فيها خلاف يجب مراجعة المحافظة.</span></span><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص وحساب شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
 </section>
 
 <!-- ===================== 3. OPTIONS ===================== -->
@@ -551,7 +553,7 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
     <div class="card tile"><div class="ic">هـ</div><b>النسيج الاجتماعي</b><p>الحفاظ على أماكن توزّع الأهالي والعودة الأسرع.</p></div>
   </div>
 </div>
-<footer class="pfoot"><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
+<footer class="pfoot"><span class="pdisc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>رسم شخصي — ليس صادراً عن محافظة دمشق.</b> رُسمت الحدود يدوياً بناءً على صورة الإعلان المنتشرة للمشروع، ولتأكيد أي منطقة فيها خلاف يجب مراجعة المحافظة.</span></span><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
 </section>
 
 <!-- ===================== 4. TIMELINE ===================== -->
@@ -601,7 +603,7 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
     </div>
   </div>
 </div>
-<footer class="pfoot"><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص وحساب شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
+<footer class="pfoot"><span class="pdisc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>رسم شخصي — ليس صادراً عن محافظة دمشق.</b> رُسمت الحدود يدوياً بناءً على صورة الإعلان المنتشرة للمشروع، ولتأكيد أي منطقة فيها خلاف يجب مراجعة المحافظة.</span></span><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص وحساب شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
 </section>
 
 <!-- ===================== 5. RIGHTS ===================== -->
@@ -631,7 +633,7 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
     </div>
   </div>
 </div>
-<footer class="pfoot"><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
+<footer class="pfoot"><span class="pdisc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>رسم شخصي — ليس صادراً عن محافظة دمشق.</b> رُسمت الحدود يدوياً بناءً على صورة الإعلان المنتشرة للمشروع، ولتأكيد أي منطقة فيها خلاف يجب مراجعة المحافظة.</span></span><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
 </section>
 
 <!-- ===================== 6. FACTS ===================== -->
@@ -691,7 +693,7 @@ footer.pfoot{padding:10px 16px 14px;display:flex;flex-wrap:wrap;align-items:cent
     <details><summary>هل عُرضت شركات أخرى؟</summary><p>قدّم أهالي جوبر عرضاً من شركة اعتذرت رسمياً عن عدم قدرتها على التنفيذ والتمويل، وقدّم أهالي القابون عرضاً لشركة أخرى لم تقدّم العرض الفني وضمان الملاءة المالية، ثم اعتذر الأهالي عنها. <span class="src">ص 11</span></p></details>
   </div>
 </div>
-<footer class="pfoot"><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
+<footer class="pfoot"><span class="pdisc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><b>رسم شخصي — ليس صادراً عن محافظة دمشق.</b> رُسمت الحدود يدوياً بناءً على صورة الإعلان المنتشرة للمشروع، ولتأكيد أي منطقة فيها خلاف يجب مراجعة المحافظة.</span></span><span>المصدر: بيان محافظة دمشق حول مشروع بوابة دمشق — تلخيص شخصي</span><button type="button" class="credit" aria-haspopup="dialog"><span>تطوير: <b>عبد الرحمن صالح</b></span></button></footer>
 </section>
 </main>
 
@@ -1119,9 +1121,6 @@ renderTypes(); renderFields(); compute(); delay();
 go((location.hash||'#map').slice(1),false);
 requestAnimationFrame(()=>{map.invalidateSize();fitOnce();});
 
-// ---------- disclaimer popover (tap on mobile) ----------
-$('disc').addEventListener('click',e=>{e.stopPropagation();$('disc').classList.toggle('open');});
-document.addEventListener('click',()=>$('disc').classList.remove('open'));
 // ---------- developer card ----------
 const dc=$('devcard'), ab=$('authorBtn'), cbs=[...document.querySelectorAll('.credit')];
 function toggleCard(e,top){e.stopPropagation();const same=dc.classList.contains('at-top')===top;dc.classList.toggle('at-top',top);const o=same?dc.classList.toggle('open'):(dc.classList.add('open'),true);cbs.forEach(c=>c.setAttribute('aria-expanded',o));}
